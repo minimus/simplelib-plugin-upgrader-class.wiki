@@ -28,9 +28,14 @@ User defined function for split description to sections:
 		}
 
 		$out                = array();
-		$sections           = explode( '<h2 id="item-description__changelog">Changelog</h2>', $data );
+		$m                  = preg_match_all( "/<h2(.*?)>(.+?)<\/h2>/", $data, $matches );
+		$sections           = preg_split( "/<h2(.*?)>(.+?)<\/h2>/", $data );
 		$out['description'] = ( isset( $sections[0] ) ) ? $sections[0] : '';
-		$out['changelog']   = ( isset( $sections[1] ) ) ? $sections[1] : '';
+		foreach ( $matches[2] as $key => $match ) {
+			$out[ strtolower( $match ) ] = $sections[ $key + 1 ];
+		}
 
 		return $out;
 	}
+
+It is assumed that each section starts with an H2 header tag, except the description section. Description is the all text before the first H2 header tag.
