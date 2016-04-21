@@ -38,4 +38,4 @@ User defined function for split description to sections:
 		return $out;
 	}
 
-It is assumed that each section starts with an H2 header tag, except the description section. Description is the all text before the first H2 header tag.
+It is assumed that each section starts with an H2 heading tag, except the description section. Description is the all text before the first H2 heading tag. The name of each section is the content of the H2 heading tag. All other heading tags are ignored.
